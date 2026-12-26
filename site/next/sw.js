@@ -1,5 +1,5 @@
-// גרסה 416 (the new app; generated from web/sw.template.js at build time)
-const CACHE = "komitornut-v416";
+// גרסה 417 (the new app; generated from web/sw.template.js at build time)
+const CACHE = "komitornut-v417";
 const CORE = ["./", "./index.html", "./manifest.json",
   "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png"];
 // The app's scripts, styles and images. Their names change with their content, so a kept copy is always the right one.

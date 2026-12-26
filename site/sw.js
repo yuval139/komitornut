@@ -1,11 +1,11 @@
-// גרסה 790 (the new app; generated from web/sw.template.js at build time)
-const CACHE = "komitornut-v790";
+// גרסה 792 (the new app; generated from web/sw.template.js at build time)
+const CACHE = "komitornut-v792";
 const CORE = ["./", "./index.html", "./manifest.json",
   "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png"];
 // The app's scripts, styles and images. Their names change with their content, so a kept copy is always the right one.
 // They are kept as soon as the version is installed: the old version's cache is deleted right after, and a picture
 // asked for in that moment had no copy to fall back on (the banner showed as a broken image).
-const ASSETS = ["./assets/banner-CXrbvQrN.webp","./assets/banner-gate-R-EA8T-2.webp","./assets/index-Wj3kTk71.js","./assets/index-rjLY10NV.css"];
+const ASSETS = ["./assets/banner-CXrbvQrN.webp","./assets/banner-gate-R-EA8T-2.webp","./assets/index-DD67Gx6y.css","./assets/index-D_FdnLuR.js"];
 const keepAsset = (c, a) => caches.match(a).then((hit) => hit || fetch(a)).then((res) => (res && res.ok ? c.put(a, res) : undefined)).catch(() => {});
 self.addEventListener("install", (e) => {
   // a missing asset doesn't hold the update back: it is kept later, when the page asks for it
