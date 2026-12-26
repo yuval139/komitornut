@@ -1,10 +1,15 @@
-// גרסה 413 (the new app; generated from web/sw.template.js at build time)
-const CACHE = "komitornut-v413";
-// the app's scripts and styles have content-hashed names: they are kept as they are fetched
+// גרסה 414 (the new app; generated from web/sw.template.js at build time)
+const CACHE = "komitornut-v414";
 const CORE = ["./", "./index.html", "./manifest.json",
   "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png"];
+// The app's scripts, styles and images. Their names change with their content, so a kept copy is always the right one.
+// They are kept as soon as the version is installed: the old version's cache is deleted right after, and a picture
+// asked for in that moment had no copy to fall back on (the banner showed as a broken image).
+const ASSETS = ["./assets/banner-CXrbvQrN.webp","./assets/banner-gate-R-EA8T-2.webp","./assets/index-XVW2bqy1.js","./assets/index-rjLY10NV.css"];
+const keepAsset = (c, a) => caches.match(a).then((hit) => hit || fetch(a)).then((res) => (res && res.ok ? c.put(a, res) : undefined)).catch(() => {});
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // a missing asset doesn't hold the update back: it is kept later, when the page asks for it
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE).then(() => Promise.all(ASSETS.map((a) => keepAsset(c, a))))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== "komitornut-ocr" && k !== "komitornut-badge").map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -19,6 +24,13 @@ self.addEventListener("fetch", (e) => {
   if (sameOrigin && url.pathname.includes("/ocr/")) {
     // the screenshot reader is big and never changes: keep it once, across app versions
     e.respondWith(caches.open("komitornut-ocr").then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res && res.ok) c.put(req, res.clone()); return res; }))));
+    return;
+  }
+  if (sameOrigin && url.pathname.includes("/assets/")) {
+    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      return res;
+    })));
     return;
   }
   const fromCache = () => caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === "navigate" ? caches.match("./index.html") : undefined));
